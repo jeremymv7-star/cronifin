@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d3b26"><meta name="description" content="Cronifin: organiza tus pagos, calendario y finanzas personales.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+<title>Cronifin · Tu mes en orden</title>
+</head>
+<body>
+<div class="app-shell">
+<header class="hero">
+  <div class="hero-inner">
+    <div class="topbar"><div class="brand-lockup"><span class="brand-mark">C</span><span>CRONIFIN</span></div><button id="alertsBtn" class="icon-button glass" aria-label="Notificaciones"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><i class="notification-dot"></i></button></div>
+    <div class="hero-copy"><p class="eyebrow">TU MES EN ORDEN</p><h1 id="greeting">Hola, bienvenido 👋</h1><p class="hero-subtitle">Organiza tus pagos y toma el control de tu dinero.</p></div>
+    <div class="balance-card"><div class="balance-top"><div><span class="overline">TOTAL COMPROMETIDO ESTE MES</span><strong id="total">S/ 0.00</strong></div><span class="balance-icon"><svg viewBox="0 0 24 24"><path d="M3 7.5h18v11H3zM3 7.5 5 4h14l2 3.5M16 13h2"/></svg></span></div><div class="progress-track"><i id="progress"></i></div><div class="balance-bottom"><span id="paid">● Pagado S/ 0.00</span><span id="pending">● Pendiente S/ 0.00</span></div></div>
+  </div>
+</header>
+<main>
+<nav class="bottom-nav" aria-label="Navegación principal">
+<button class="nav-item active" data-page="home"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>Inicio</span></button>
+<button class="nav-item" data-page="calendar"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span><span>Calendario</span></button>
+<button class="nav-item" data-page="finance"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 20V11h4v9M10 20V5h4v15M16 20V8h4v12"/></svg></span><span>Finanzas</span></button>
+<button class="nav-item" data-page="settings"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.5 2.6-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.9h-3l-.3-1.9a8 8 0 0 1-1.7-1l-1.7.7-1.5-2.6 1.4-1.1a8 8 0 0 1 0-2l-1.4-1.1 1.5-2.6 1.7.7a8 8 0 0 1 1.7-1L12.7 7h3l.3 1.9a8 8 0 0 1 1.7 1l1.7-.7 1.5 2.6-1.4 1.1a8 8 0 0 1-.1 2.1Z" transform="translate(-1 -2)"/></svg></span><span>Configuración</span></button>
+</nav>
+<section id="home" class="page active-page">
+  <div class="welcome-row"><div><p class="section-kicker">VISTA GENERAL</p><h2>Tu resumen</h2><p class="muted">Así va tu mes hasta ahora.</p></div><button id="addOpen" class="add-button"><span>＋</span> Nuevo</button></div>
+  <div class="summary-grid"><article class="metric-card"><span class="metric-icon mint">↗</span><span class="metric-label">Ingresos del mes</span><strong id="homeIncome">S/ 0.00</strong></article><article class="metric-card"><span class="metric-icon peach">↘</span><span class="metric-label">Gastos pagados</span><strong id="homeSpent">S/ 0.00</strong></article></div>
+  <div class="section-heading"><div><p class="section-kicker">AL DÍA</p><h3>Próximos movimientos</h3></div><button class="link-button" data-goto="calendar">Ver calendario <span>→</span></button></div>
+  <label class="search-wrap"><span>⌕</span><input id="movementSearch" type="search" placeholder="Buscar pagos, ingresos y eventos..." autocomplete="off"></label>
+  <div id="payments" class="movement-list"></div>
+  <div class="tip-card"><span class="tip-spark">✦</span><div><b>Un paso a la vez</b><p>Registra tus movimientos para tener una visión más clara de tu dinero.</p></div></div>
+</section>
+<section id="calendar" class="page">
+  <div class="page-heading"><p class="section-kicker">PLANIFICA TU MES</p><h2>Calendario</h2><p class="muted">Visualiza tus pagos y eventos importantes.</p></div>
+  <div class="month-toolbar"><button id="prevMonth" class="round-control" aria-label="Mes anterior">‹</button><div class="month-label"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><strong id="monthLabel">Mes</strong></div><button id="nextMonth" class="round-control" aria-label="Mes siguiente">›</button></div>
+  <div class="calendar-card"><div class="weekdays"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span></div><div id="calendarGrid" class="calendar-grid"></div></div>
+  <div class="legend"><span><i class="dot payment-dot"></i>Pago</span><span><i class="dot event-dot"></i>Evento</span></div>
+  <div class="section-heading day-heading"><div><p class="section-kicker">TU AGENDA</p><h3 id="dayTitle">Actividades</h3></div><span id="dayCount" class="count-pill">0 actividades</span></div>
+  <div id="dayItems" class="movement-list"></div>
+</section>
+<section id="finance" class="page">
+  <div class="page-heading"><p class="section-kicker">TOMA EL CONTROL</p><h2>Finanzas</h2><p class="muted">Un vistazo claro a tus ingresos y gastos.</p></div>
+  <div class="finance-total"><span>Disponible registrado</span><strong id="available">S/ 0.00</strong><p>Ingresos registrados menos gastos pagados.</p></div>
+  <div class="finance-grid"><article class="finance-stat"><span class="stat-symbol mint">↗</span><span>Ingresos</span><b id="income">S/ 0.00</b></article><article class="finance-stat"><span class="stat-symbol peach">↘</span><span>Gastos pagados</span><b id="spent">S/ 0.00</b></article><article class="finance-stat"><span class="stat-symbol amber">◷</span><span>Por pagar</span><b id="due">S/ 0.00</b></article></div>
+  <div class="panel-card"><div class="section-heading compact"><div><p class="section-kicker">DISTRIBUCIÓN</p><h3>Estado de tus pagos</h3></div></div><div class="donut-wrap"><div id="donut" class="donut"><div><strong id="paidPercent">0%</strong><span>pagado</span></div></div><div class="donut-legend"><p><i class="dot payment-dot"></i><span>Pagado</span><b id="financePaid">S/ 0.00</b></p><p><i class="dot reminder-dot"></i><span>Pendiente</span><b id="financePending">S/ 0.00</b></p></div></div></div>
+  <div class="section-heading"><div><p class="section-kicker">ACTIVIDAD</p><h3>Movimientos recientes</h3></div><button class="link-button" data-goto="home">Ver todos <span>→</span></button></div><div id="financeRecent" class="movement-list"></div>
+</section>
+<section id="settings" class="page">
+  <div class="page-heading"><p class="section-kicker">PERSONALIZA TU EXPERIENCIA</p><h2>Configuración</h2><p class="muted">Adapta Cronifin a tu manera.</p></div>
+  <div class="profile-card"><div class="profile-avatar">C</div><div><b>Mi espacio Cronifin</b><p>Tu información financiera, siempre a tu alcance.</p></div><span class="profile-chevron">✦</span></div>
+  <h3 class="settings-title">Aplicación</h3><div class="settings-group"><div class="setting-row"><span class="setting-icon">◐</span><div class="setting-copy"><b>Apariencia</b><small>Elige cómo se ve Cronifin</small></div><div class="theme-switch"><button data-theme-choice="light" aria-label="Modo claro">☼</button><button data-theme-choice="dark" aria-label="Modo oscuro">☾</button><button data-theme-choice="auto" aria-label="Automático">A</button></div></div><button class="setting-row" id="calendarExport"><span class="setting-icon">▦</span><span class="setting-copy"><b>Calendario</b><small>Exporta tus actividades a Apple Calendar</small></span><span class="chevron">›</span></button><button class="setting-row" id="importBtn" type="button"><span class="setting-icon">⇧</span><span class="setting-copy"><b>Importar datos</b><small>Restaurar una copia de seguridad</small></span><span class="chevron">›</span></button><input id="importFile" type="file" accept="application/json" hidden><button class="setting-row" id="export"><span class="setting-icon">⇩</span><span class="setting-copy"><b>Exportar datos</b><small>Descarga una copia de tus movimientos</small></span><span class="chevron">›</span></button></div>
+  <h3 class="settings-title">Preferencias</h3><div class="settings-group"><div class="setting-row"><span class="setting-icon">◎</span><div class="setting-copy"><b>Moneda</b><small>Moneda principal de tus registros</small></div><span class="setting-value">PEN · S/</span></div></div>
+  <div class="about-note">CRONIFIN <span>•</span> Versión 2.1 <br><small>Tus movimientos se guardan localmente en este dispositivo.</small></div>
+</section>
+</main>
+</div>
+<button id="floatingAdd" class="floating-add" aria-label="Agregar movimiento">＋</button>
+<dialog id="entryDialog" class="entry-dialog"><form id="entryForm" class="entry-form">
+  <div class="dialog-head"><div><p class="section-kicker">NUEVO REGISTRO</p><h2 id="dialogTitle">Añadir pago</h2></div><button type="button" id="closeDialog" class="close-button" aria-label="Cerrar">×</button></div>
+  <div class="type-picker" role="tablist" aria-label="Tipo de registro"><button type="button" class="type-option selected" data-kind="payment">Pago</button><button type="button" class="type-option" data-kind="income">Ingreso</button><button type="button" class="type-option" data-kind="event">Evento</button></div>
+  <label class="field-label">Nombre<input name="title" required maxlength="70" placeholder="Ej. Tarjeta BCP, alquiler, cumpleaños..."></label>
+  <div id="moneyFields"><label class="field-label">Monto (S/)<input id="amountInput" name="amount" type="number" min="0" step="0.01" placeholder="0.00" inputmode="decimal"></label></div>
+  <label class="field-label">Fecha<input name="date" type="date" required></label>
+  <div id="categoryField" class="category-field"><label class="field-label" for="categorySearch">Categoría</label><div id="categorySearchWrap" class="category-search-wrap"><span>⌕</span><input id="categorySearch" type="search" placeholder="Buscar categoría" autocomplete="off"></div><div id="categoryOptions" class="category-options" role="listbox"></div><div id="categorySelected" class="category-selected" hidden></div><div id="customCategoryFields" class="custom-category-fields" hidden><label class="field-label">Nombre de la categoría<input id="customCategoryName" type="text" maxlength="32" placeholder="Ej. Streaming, cuidado del auto..."></label><label class="field-label emoji-field">Emoji identificador<input id="customCategoryEmoji" type="text" maxlength="8" value="✨" placeholder="✨"></label><p class="field-hint">Se guardará en tus categorías para reutilizarla.</p></div><input type="hidden" name="category"><input type="hidden" name="categoryEmoji"></div>
+  <section id="paymentOptions" class="form-section"><label class="recurrence-row"><span class="toggle-copy"><b>Pago recurrente</b><small>Crear automáticamente los próximos vencimientos mensuales</small></span><input id="recurring" name="recurring" type="checkbox"></label><div id="recurrenceDetails" class="recurrence-details" hidden><label class="field-label">Fecha de cada mes<select name="monthRule" id="monthRule"><option value="same-day">Mantener el mismo día</option><option value="month-end">Último día de cada mes</option></select></label><label class="field-label">Comportamiento del monto<select name="amountMode" id="amountMode"><option value="fixed">Monto fijo · se repite cada mes</option><option value="variable">Monto variable · editar cada mes</option></select></label><p id="variableHelp" class="field-hint" hidden>Los siguientes meses se crearán con el monto pendiente de definir. Podrás ingresar un importe diferente en cada vencimiento.</p></div></section>
+  <section id="eventOptions" class="form-section" hidden><div class="event-time-grid"><label class="field-label" id="eventTimeField">Hora<input type="time" name="time"></label><label class="field-label event-reminder-field">Avisarme antes<select name="eventReminder"><option value="0">Sin aviso</option><option value="10">10 minutos</option><option value="30">30 minutos</option><option value="60">1 hora</option><option value="1440">1 día</option><option value="2880">2 días</option></select></label></div><label class="all-day-row"><input id="allDay" name="allDay" type="checkbox" checked><span><b>Todo el día</b><small>Actívalo para cumpleaños y fechas sin hora específica</small></span></label></section>
+  <button class="save-button" type="submit">Guardar <span>→</span></button>
+</form></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>
