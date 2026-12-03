@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123b2b"><meta name="description" content="Cronifin: pagos, calendario y finanzas personales">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+<title>Cronifin</title>
+</head>
+<body>
+<header class="hero"><div class="top"><span class="brand">CRONIFIN</span><button id="theme" class="ghost" aria-label="Cambiar tema">☼</button></div>
+<p class="eyebrow">TU MES EN ORDEN</p><h1>Hola 👋</h1><p class="muted-light">Este es tu resumen financiero</p>
+<div class="balance"><span>Total comprometido este mes</span><strong id="total">S/ 0.00</strong><div class="progress"><i id="progress"></i></div><div class="split"><span id="paid">Pagado S/ 0.00</span><span id="pending">Pendiente S/ 0.00</span></div></div>
+</header>
+<main>
+<nav class="tabs"><button class="tab active" data-page="home">Inicio</button><button class="tab" data-page="calendar">Calendario</button><button class="tab" data-page="finance">Finanzas</button><button class="tab" data-page="settings">Ajustes</button></nav>
+<section id="home" class="page">
+<div class="section-head"><h2>Próximos pagos</h2><button class="text-button" id="addOpen">＋ Nuevo</button></div>
+<div id="payments" class="stack"></div>
+</section>
+<section id="calendar" class="page hidden"><div class="section-head"><h2>Calendario</h2><input id="month" type="month"></div><div id="calendarGrid" class="calendar"></div><h3 id="dayTitle">Actividades</h3><div id="dayItems" class="stack"></div></section>
+<section id="finance" class="page hidden"><h2>Finanzas</h2><div class="stats"><article><span>Ingresos</span><b id="income">S/ 0.00</b></article><article><span>Gastos pagados</span><b id="spent">S/ 0.00</b></article><article><span>Disponible (registrado)</span><b id="available">S/ 0.00</b></article></div><p class="note">El disponible se calcula con los ingresos y gastos que registres en Cronifin; no representa el saldo bancario.</p></section>
+<section id="settings" class="page hidden"><h2>Configuración</h2><article class="setting"><b>Apariencia</b><p>Usa el botón ☼ de la cabecera para alternar tema claro y oscuro.</p></article><article class="setting"><b>Datos</b><p>Los datos de esta primera versión se guardan en este navegador y dispositivo.</p><button id="export" class="secondary">Exportar respaldo JSON</button></article><article class="setting"><b>Apple Calendar</b><p>Podrás exportar los eventos como archivo .ics en una siguiente iteración.</p></article></section>
+</main>
+<dialog id="paymentDialog"><form method="dialog" id="paymentForm"><div class="section-head"><h2>Nuevo pago</h2><button class="ghost" value="cancel">✕</button></div><label>Concepto<input name="title" required placeholder="Ej. Tarjeta BCP"></label><label>Monto (S/)<input name="amount" type="number" min="0.01" step="0.01" required></label><label>Fecha de vencimiento<input name="date" type="date" required></label><label>Tipo<select name="kind"><option value="payment">Pago</option><option value="income">Ingreso</option></select></label><button class="primary" value="default">Guardar</button></form></dialog>
+<script src="app.js"></script>
+</body></html>

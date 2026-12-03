@@ -1,0 +1,17 @@
+{
+  "name": "Cronifin",
+  "short_name": "Cronifin",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f5ef",
+  "theme_color": "#123b2b",
+  "description": "Tu calendario y administrador financiero",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
