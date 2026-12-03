@@ -26,3 +26,11 @@ PUBLICACIÓN EN GITHUB PAGES
 - Confirma el cambio con Commit changes.
 - Cuando GitHub Pages termine de publicar, abre la app y recarga. El service worker cambió de versión para solicitar los archivos nuevos.
 - Tus datos locales no se incluyen en el ZIP y no se borran al reemplazar los archivos del sitio.
+
+
+ACTUALIZACIÓN 2.2
+- Inicio y resumen superior usan el mes calendario actual.
+- La agenda del calendario muestra todos los movimientos del mes seleccionado, agrupados por fecha.
+- Un toque abre detalle Liquid Glass; doble toque abre edición.
+- El panel superior se oculta al bajar y reaparece al subir en Inicio; queda oculto en otras secciones.
+- Ajustes responsive para evitar desbordamientos horizontales y centrar el botón flotante.
