@@ -1,0 +1,12 @@
+{
+  "name": "Cronifin - Tu mes en orden",
+  "short_name": "Cronifin",
+  "description": "Organiza tus pagos, calendario y finanzas personales.",
+  "lang": "es-PE",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f8ed",
+  "theme_color": "#0d3b26",
+  "icons": [{"src":"icons/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
