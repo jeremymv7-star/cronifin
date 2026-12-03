@@ -186,3 +186,37 @@ html,body{max-width:100%;overflow-x:hidden} .app-shell,main,.page{width:100%;min
 @media(max-width:480px){.hero{padding-left:18px;padding-right:18px;padding-bottom:28px;border-radius:0 0 32px 32px}.hero-copy{margin:20px 0 17px}.hero h1{font-size:clamp(25px,7vw,34px);overflow-wrap:anywhere}.hero-subtitle{font-size:13px;line-height:1.4}.balance-card{padding:14px;border-radius:21px}.balance-card strong{font-size:30px}.overline{font-size:8px;letter-spacing:1.1px}.balance-bottom{font-size:9px;gap:6px 12px}.page{padding-left:16px;padding-right:16px}.movement-card{gap:9px;padding:12px}.movement-symbol{width:40px;height:40px;flex-basis:40px}.movement-right{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 8px}.movement-amount{font-size:13px}.movement-actions{gap:8px}.floating-add{width:58px;height:58px;display:grid;place-items:center;font-size:30px}.calendar-card{max-width:100%;overflow:hidden}.calendar-cell{min-width:0}.detail-dialog{padding:19px}}
 @media(prefers-reduced-motion:reduce){.hero{transition:none}}
 .hero{position:sticky;top:0;z-index:15}
+
+
+/* CRONIFIN 2.3 — mobile-first movement cards, touch and soft motion */
+:root{--ease-premium:cubic-bezier(.22,.8,.24,1)}
+html,body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-action:pan-y}
+button,a,input,select,.calendar-cell,.movement-card{touch-action:manipulation}
+.movement-card{display:flex;align-items:center;gap:12px;width:100%;min-width:0;max-width:100%;overflow:hidden;padding:14px;border-radius:22px;transition:box-shadow .28s var(--ease-premium),border-color .28s var(--ease-premium),transform .28s var(--ease-premium)}
+.movement-card:active{transform:scale(.992)}
+.movement-main{display:grid;gap:11px;flex:1 1 auto;min-width:0;width:calc(100% - 52px)}
+.movement-line{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0;width:100%}
+.movement-copy{flex:1 1 auto;min-width:0;overflow:hidden}
+.movement-copy b{white-space:normal;overflow-wrap:anywhere;line-height:1.25;font-size:14px}
+.movement-copy small{white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+.movement-line .movement-amount{flex:0 0 auto;text-align:right;white-space:nowrap;font-size:14px;padding-top:1px}
+.movement-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;flex-wrap:wrap}
+.pay-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:8px 12px;border:1px solid rgba(29,145,58,.15);border-radius:13px;background:linear-gradient(135deg,rgba(226,249,220,.96),rgba(241,250,235,.88));color:#187b35;font-size:11px;font-weight:780;white-space:nowrap;box-shadow:0 3px 10px rgba(30,110,40,.07),inset 0 1px rgba(255,255,255,.9);transition:transform .22s var(--ease-premium),background .22s,box-shadow .22s}
+.pay-button:active,.icon-action:active{transform:scale(.93)}
+.pay-button.is-paid{background:rgba(31,140,62,.1);color:#258344}
+.pay-check{font-size:15px;line-height:1}
+.movement-actions{display:flex;align-items:center;gap:7px;margin:0;flex:0 0 auto}
+.icon-action{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.78);color:#287b3a;transition:transform .22s var(--ease-premium),background .22s,box-shadow .22s}
+.icon-action svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.icon-action.delete-action{color:#c44747;background:rgba(255,245,245,.9);border-color:rgba(196,71,71,.16)}
+.status-pill{margin:0}
+/* Avoid the narrow vertical text bug on small iPhones */
+@media(max-width:430px){.movement-card{gap:10px;padding:12px}.movement-symbol{width:40px;height:40px;flex:0 0 40px}.movement-main{width:calc(100% - 50px)}.movement-controls{gap:7px}.pay-button{font-size:10px;padding:7px 9px;min-height:34px}.icon-action{width:34px;height:34px}.movement-line .movement-amount{font-size:13px}.movement-copy b{font-size:13px}.movement-copy small{font-size:10px}}
+/* Gentle, consistent transitions without layout jumps */
+.page{animation:pageEnter .32s var(--ease-premium) both}
+@keyframes pageEnter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.detail-dialog{transform:translateY(10px) scale(.985);opacity:0;transition:opacity .24s var(--ease-premium),transform .32s var(--ease-premium)}
+.detail-dialog[open]{transform:translateY(0) scale(1);opacity:1}
+.detail-dialog::backdrop{transition:background .25s ease}
+.hero{will-change:transform,opacity;transition:transform .42s var(--ease-premium),opacity .32s ease,max-height .42s var(--ease-premium),padding .42s var(--ease-premium)}
+@media(prefers-reduced-motion:reduce){.page,.detail-dialog{animation:none;transition:none}.hero{transition:none}}

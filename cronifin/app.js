@@ -97,10 +97,10 @@ function card(item) {
   const amount = item.kind === 'payment' && item.amountPending ? '<div class="movement-amount amount-pending">Monto por definir</div>' : isMoney ? `<div class="movement-amount">${money(item.amount)}</div>` : '';
   return `<article class="movement-card" data-open="${esc(item.id)}" tabindex="0" role="button" aria-label="Ver detalle de ${esc(item.title)}">
     <div class="movement-symbol ${esc(item.kind)}">${esc(entryIcon(item))}</div>
-    <div class="movement-copy"><b>${esc(item.title)}</b><small>${esc(details)}</small></div>
-    <div class="movement-right">${amount}<span class="status-pill ${item.kind === 'payment' && !item.paid ? 'pending' : item.kind !== 'payment' ? 'neutral' : ''}">${status}</span>
-      ${item.kind === 'payment' ? `<button class="link-button pay-toggle" data-toggle="${esc(item.id)}">${item.paid ? 'Deshacer' : 'Marcar pagado'}</button>` : ''}
-      <div class="movement-actions"><button class="link-button" data-edit="${esc(item.id)}">Editar</button><button class="link-button danger-link" data-delete="${esc(item.id)}">Eliminar</button></div>
+    <div class="movement-main"><div class="movement-line"><div class="movement-copy"><b>${esc(item.title)}</b><small>${esc(details)}</small></div>${amount}</div>
+      <div class="movement-controls">${item.kind === 'payment' ? `<button class="pay-button ${item.paid ? 'is-paid' : ''}" data-toggle="${esc(item.id)}" type="button"><span class="pay-check">${item.paid ? '✓' : '○'}</span>${item.paid ? 'Pagado' : 'Marcar pagado'}</button>` : `<span class="status-pill ${item.kind !== 'payment' ? 'neutral' : ''}">${status}</span>`}
+        <div class="movement-actions"><button class="icon-action" data-edit="${esc(item.id)}" type="button" aria-label="Editar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6 4 4M4 20l4.2-.8L19 8.4a2.1 2.1 0 0 0-3-3L5.2 16.2 4 20Z"/></svg></button><button class="icon-action delete-action" data-delete="${esc(item.id)}" type="button" aria-label="Eliminar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg></button></div>
+      </div>
     </div>
   </article>`;
 }
@@ -584,14 +584,17 @@ function showDetail(id) {
   $('#detailDelete').onclick=()=>{ $('#detailDialog').close(); const button=document.createElement('button'); button.dataset.delete=id; document.body.append(button); button.click(); button.remove(); };
   $('#detailDialog').showModal();
 }
-let lastCardTap = { id: null, time: 0 };
-let detailTapTimer = null;
 document.addEventListener('click', event => {
   const cardEl = event.target.closest('.movement-card[data-open]');
   if (!cardEl || event.target.closest('button')) return;
-  const id=cardEl.dataset.open, now=Date.now();
-  if (lastCardTap.id===id && now-lastCardTap.time<380) { clearTimeout(detailTapTimer); $('#detailDialog').close(); showDialog(id); lastCardTap={id:null,time:0}; }
-  else { lastCardTap={id,time:now}; clearTimeout(detailTapTimer); detailTapTimer=setTimeout(()=>showDetail(id),260); }
+  showDetail(cardEl.dataset.open);
+});
+document.addEventListener('dblclick', event => {
+  const cardEl = event.target.closest('.movement-card[data-open]');
+  if (!cardEl || event.target.closest('button')) return;
+  event.preventDefault();
+  $('#detailDialog').close();
+  showDialog(cardEl.dataset.open);
 });
 document.addEventListener('keydown', event => { const cardEl=event.target.closest('.movement-card[data-open]'); if(cardEl && (event.key==='Enter'||event.key===' ')){event.preventDefault();showDetail(cardEl.dataset.open);} });
 $('#closeDetail').onclick=()=>$('#detailDialog').close();
