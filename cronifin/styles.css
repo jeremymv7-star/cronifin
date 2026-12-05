@@ -220,3 +220,181 @@ button,a,input,select,.calendar-cell,.movement-card{touch-action:manipulation}
 .detail-dialog::backdrop{transition:background .25s ease}
 .hero{will-change:transform,opacity;transition:transform .42s var(--ease-premium),opacity .32s ease,max-height .42s var(--ease-premium),padding .42s var(--ease-premium)}
 @media(prefers-reduced-motion:reduce){.page,.detail-dialog{animation:none;transition:none}.hero{transition:none}}
+
+
+/* CRONIFIN 2.3.1 — corrección real del formulario en iPhone */
+.entry-dialog{
+  box-sizing:border-box;
+  width:min(92vw,460px);
+  max-width:calc(100vw - 24px);
+  max-height: min(84dvh,760px);
+  margin:auto;
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+}
+.entry-form{
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  gap:13px;
+  padding:19px 18px 18px;
+}
+.entry-form > *,
+.entry-form .field-label,
+.entry-form .category-field,
+.entry-form .form-section,
+.entry-form #moneyFields{min-width:0;max-width:100%;box-sizing:border-box}
+.entry-form label,
+.entry-form .field-label{
+  margin:0 !important;
+  display:grid;
+  gap:6px;
+  min-width:0;
+}
+.entry-form input:not([type=checkbox]):not([type=hidden]),
+.entry-form select{
+  box-sizing:border-box;
+  display:block;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  min-height:44px;
+  padding:0 11px;
+  font-size:16px; /* evita zoom automático de Safari al enfocar */
+}
+.entry-form .amount-date-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:end;
+  gap:10px;
+  width:100%;
+  min-width:0;
+}
+.entry-form .amount-date-grid #moneyFields,
+.entry-form .amount-date-grid > label{width:100%;min-width:0}
+.entry-form input[type="date"]{
+  -webkit-appearance:none;
+  appearance:none;
+  min-width:0;
+  width:100%;
+  max-width:100%;
+  padding:0 8px;
+  text-align:left;
+  font-size:15px;
+}
+.entry-form .category-search-wrap{
+  box-sizing:border-box;
+  display:flex;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  gap:8px;
+  padding:0 10px;
+  overflow:hidden;
+}
+.entry-form .category-search-wrap input{
+  flex:1 1 0;
+  width:0;
+  min-width:0;
+  max-width:100%;
+  padding:0;
+  font-size:16px;
+}
+.entry-form .category-options{
+  width:100%;
+  min-width:0;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+.entry-form .category-option{min-width:0;max-width:100%}
+.entry-form .category-option b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.entry-form .dialog-head{min-width:0}
+.entry-form .dialog-head h2{font-size:23px}
+.entry-form .save-button{margin-top:2px}
+@media(max-width:360px){
+  .entry-form{padding:16px 13px}
+  .entry-form .amount-date-grid{gap:7px}
+  .entry-form .amount-date-grid input[type="date"]{font-size:13px;padding:0 5px}
+  .entry-form .category-options{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .entry-dialog,.entry-form *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+
+
+/* Cronifin 2.4 — soft frosted-glass navigation + night-mode toggle */
+.bottom-nav{
+  isolation:isolate; overflow:hidden;
+  background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(246,248,243,.56));
+  border:1px solid rgba(255,255,255,.88);
+  box-shadow:0 12px 34px rgba(33,61,39,.12),inset 0 1px 0 rgba(255,255,255,.94),inset 0 -1px 0 rgba(215,224,213,.32);
+  backdrop-filter:blur(34px) saturate(145%);
+  -webkit-backdrop-filter:blur(34px) saturate(145%);
+}
+.bottom-nav:before{
+  background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(239,245,235,.78));
+  border:1px solid rgba(255,255,255,.96);
+  box-shadow:0 5px 18px rgba(41,72,43,.10),inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(216,229,210,.52);
+}
+.bottom-nav:after{background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,0));}
+.nav-item{
+  color:#657267;
+  font-weight:650;
+  letter-spacing:.01em;
+  transition:color .32s ease,transform .42s cubic-bezier(.2,.8,.2,1),opacity .32s ease;
+}
+.nav-item.active{color:var(--green);text-shadow:0 1px 0 rgba(255,255,255,.65)}
+.nav-item.active .nav-icon svg{filter:none;transform:translateY(-1px) scale(1.04)}
+.nav-icon svg{stroke-width:1.8}
+.nav-item:active{transform:scale(.96)}
+body.dark .bottom-nav{
+  background:linear-gradient(135deg,rgba(35,45,38,.78),rgba(24,34,28,.66));
+  border-color:rgba(255,255,255,.14);
+  box-shadow:0 14px 36px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.12);
+}
+body.dark .bottom-nav:before{
+  background:linear-gradient(145deg,rgba(75,103,75,.68),rgba(43,68,48,.68));
+  border-color:rgba(210,240,207,.18);
+  box-shadow:0 5px 18px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.2);
+}
+body.dark .nav-item{color:#c2cec2}
+body.dark .nav-item.active{color:#c9f58c}
+.setting-row .setting-copy{min-width:0}
+.night-toggle{
+  flex:0 0 auto; width:62px; height:38px; padding:0; border:0; background:transparent;
+  display:grid; place-items:center; -webkit-tap-highlight-color:transparent;
+}
+.night-toggle-track{
+  position:relative; width:58px; height:32px; display:block; border-radius:99px;
+  background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(228,234,225,.72));
+  border:1px solid rgba(255,255,255,.96);
+  box-shadow:inset 0 1px 3px rgba(49,72,48,.12),0 3px 10px rgba(45,75,42,.08);
+  backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+  transition:background .38s ease,box-shadow .38s ease,border-color .38s ease;
+}
+.night-toggle-thumb{
+  position:absolute; top:3px; left:3px; width:24px; height:24px; border-radius:50%;
+  display:grid; place-items:center; color:#4f8c42;
+  background:linear-gradient(145deg,#fff,#f1f5ed);
+  border:1px solid rgba(255,255,255,.96);
+  box-shadow:0 2px 7px rgba(31,66,31,.18),inset 0 1px 0 #fff;
+  transition:transform .42s cubic-bezier(.2,.85,.25,1.2),background .35s ease,color .35s ease;
+}
+.night-sun,.night-moon{position:absolute;font-size:13px;line-height:1;transition:opacity .2s ease,transform .3s ease}
+.night-sun{opacity:1;transform:scale(1)}
+.night-moon{opacity:0;transform:scale(.55) rotate(-35deg)}
+.night-toggle.is-on .night-toggle-track{
+  background:linear-gradient(145deg,rgba(128,207,65,.42),rgba(33,129,54,.32));
+  border-color:rgba(113,192,76,.5);
+  box-shadow:inset 0 1px 4px rgba(18,80,28,.16),0 3px 12px rgba(57,146,48,.13);
+}
+.night-toggle.is-on .night-toggle-thumb{transform:translateX(26px);background:linear-gradient(145deg,#c6ff77,#79d72d);color:#145b28}
+.night-toggle.is-on .night-sun{opacity:0;transform:scale(.55) rotate(35deg)}
+.night-toggle.is-on .night-moon{opacity:1;transform:scale(1) rotate(0)}
+body.dark .night-toggle-track{background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.06));border-color:rgba(255,255,255,.18)}
+body.dark .night-toggle-thumb{background:linear-gradient(145deg,#a7ed48,#4ebd36);border-color:rgba(255,255,255,.3)}
+.night-toggle:focus-visible{outline:2px solid #7fce45;outline-offset:4px;border-radius:99px}
+@media(prefers-reduced-motion:reduce){
+ .bottom-nav:before,.bottom-nav:after,.nav-item,.nav-icon svg,.night-toggle-track,.night-toggle-thumb,.night-sun,.night-moon{transition:none!important}
+}

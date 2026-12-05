@@ -631,9 +631,18 @@ function setTheme(theme) {
 }
 function updateThemeButtons() {
   const theme = localStorage.getItem('cronifin.theme') || 'light';
-  $$('[data-theme-choice]').forEach((button) => button.classList.toggle('selected', button.dataset.themeChoice === theme));
+  const isDark = theme === 'dark' || (theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+  const toggle = $('#nightModeToggle');
+  if (toggle) {
+    toggle.setAttribute('aria-checked', String(isDark));
+    toggle.classList.toggle('is-on', isDark);
+    toggle.setAttribute('aria-label', isDark ? 'Desactivar modo noche' : 'Activar modo noche');
+  }
 }
-$$('[data-theme-choice]').forEach((button) => button.onclick = () => setTheme(button.dataset.themeChoice));
+$('#nightModeToggle')?.addEventListener('click', () => {
+  const isDark = document.body.classList.contains('dark');
+  setTheme(isDark ? 'light' : 'dark');
+});
 setTheme(localStorage.getItem('cronifin.theme') || 'light');
 
 $('#export').onclick = () => {

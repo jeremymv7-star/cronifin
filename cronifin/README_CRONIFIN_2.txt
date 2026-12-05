@@ -34,3 +34,6 @@ ACTUALIZACIÓN 2.2
 - Un toque abre detalle Liquid Glass; doble toque abre edición.
 - El panel superior se oculta al bajar y reaparece al subir en Inicio; queda oculto en otras secciones.
 - Ajustes responsive para evitar desbordamientos horizontales y centrar el botón flotante.
+
+
+CRONIFIN 2.3.1: ajuste correctivo del formulario móvil: monto y fecha en una fila, reset de márgenes de etiquetas, campos con box-sizing y límites de ancho, y corrección del buscador de categorías para Safari iOS.
