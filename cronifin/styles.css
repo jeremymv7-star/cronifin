@@ -398,3 +398,110 @@ body.dark .night-toggle-thumb{background:linear-gradient(145deg,#a7ed48,#4ebd36)
 @media(prefers-reduced-motion:reduce){
  .bottom-nav:before,.bottom-nav:after,.nav-item,.nav-icon svg,.night-toggle-track,.night-toggle-thumb,.night-sun,.night-moon{transition:none!important}
 }
+
+
+/* Cronifin 2.5 — soft pastel glass navigation animation.
+   Brand greens remain primary; blush is only a restrained reflected highlight. */
+.bottom-nav{
+  --nav-glass-blush:rgba(248,224,231,.20);
+  position:fixed;
+  isolation:isolate;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(255,255,255,.76),transparent 48%),
+    linear-gradient(132deg,rgba(255,255,255,.80),rgba(242,248,237,.68) 58%,var(--nav-glass-blush));
+  border:1px solid rgba(255,255,255,.92);
+  box-shadow:
+    0 15px 38px rgba(37,83,39,.13),
+    0 3px 12px rgba(228,190,202,.10),
+    inset 0 1px 0 rgba(255,255,255,.98),
+    inset 0 -1px 0 rgba(212,226,208,.46);
+  backdrop-filter:blur(32px) saturate(155%);
+  -webkit-backdrop-filter:blur(32px) saturate(155%);
+  transition:background .45s ease,box-shadow .45s ease,border-color .45s ease;
+}
+.bottom-nav:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  left:7px;
+  top:6px;
+  bottom:6px;
+  width:calc((100% - 14px - 9px)/4);
+  border-radius:23px;
+  background:
+    radial-gradient(ellipse at 22% 0%,rgba(255,255,255,.72),transparent 58%),
+    linear-gradient(145deg,rgba(196,244,151,.74),rgba(116,211,83,.46) 54%,rgba(37,151,66,.30));
+  border:1px solid rgba(255,255,255,.82);
+  box-shadow:
+    0 6px 18px rgba(69,167,53,.17),
+    0 2px 8px rgba(235,190,205,.10),
+    inset 0 1px 0 rgba(255,255,255,.94),
+    inset 0 -1px 0 rgba(55,133,49,.10);
+  transform:translateX(calc(var(--active-index,0) * (100% + 3px)));
+  transition:transform .68s cubic-bezier(.22,1,.36,1),filter .45s ease,background .4s ease;
+  will-change:transform;
+}
+.bottom-nav:after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  left:calc(7px + var(--active-index,0) * ((100% - 14px - 9px)/4 + 3px));
+  top:7px;
+  width:calc((100% - 14px - 9px)/4);
+  height:42%;
+  border-radius:22px;
+  background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,0));
+  pointer-events:none;
+  transition:left .68s cubic-bezier(.22,1,.36,1),opacity .35s ease;
+}
+.nav-item{
+  position:relative;
+  z-index:1;
+  min-width:0;
+  color:#607263;
+  border-radius:22px;
+  background:transparent;
+  box-shadow:none;
+  transition:color .34s ease,transform .46s cubic-bezier(.22,1,.36,1),opacity .34s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.nav-item.active{
+  color:#246d35;
+  background:transparent;
+  box-shadow:none;
+  text-shadow:0 1px 0 rgba(255,255,255,.58);
+}
+.nav-item .nav-icon svg{
+  transform:translateY(0) scale(1);
+  transition:transform .52s cubic-bezier(.22,1,.36,1),stroke-width .3s ease;
+}
+.nav-item.active .nav-icon svg{
+  transform:translateY(-2px) scale(1.10);
+  stroke-width:2;
+}
+.nav-item:active{transform:scale(.94)}
+.nav-item:focus-visible{outline:2px solid rgba(80,166,65,.7);outline-offset:-3px}
+body.dark .bottom-nav{
+  --nav-glass-blush:rgba(110,75,91,.10);
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(255,255,255,.13),transparent 48%),
+    linear-gradient(132deg,rgba(35,49,39,.88),rgba(24,39,29,.84) 58%,var(--nav-glass-blush));
+  border-color:rgba(230,247,225,.18);
+  box-shadow:0 16px 38px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.14);
+}
+body.dark .bottom-nav:before{
+  background:
+    radial-gradient(ellipse at 22% 0%,rgba(255,255,255,.30),transparent 58%),
+    linear-gradient(145deg,rgba(155,220,103,.40),rgba(80,167,71,.32) 58%,rgba(29,117,60,.30));
+  border-color:rgba(230,255,218,.28);
+  box-shadow:0 6px 18px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.36);
+}
+body.dark .nav-item{color:#c1cec2}
+body.dark .nav-item.active{color:#e0ffd0;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+@media(hover:hover){
+  .nav-item:not(.active):hover{color:#348044;transform:translateY(-1px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .bottom-nav,.bottom-nav:before,.bottom-nav:after,.nav-item,.nav-item .nav-icon svg{transition:none!important}
+}
