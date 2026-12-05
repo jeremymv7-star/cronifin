@@ -505,3 +505,529 @@ body.dark .nav-item.active{color:#e0ffd0;text-shadow:0 1px 2px rgba(0,0,0,.25)}
 @media(prefers-reduced-motion:reduce){
   .bottom-nav,.bottom-nav:before,.bottom-nav:after,.nav-item,.nav-item .nav-icon svg{transition:none!important}
 }
+
+
+/* CRONIFIN 2.6 — Calendar Zoom Transition + Floating Glass
+   Efecto limitado a navegación y componentes flotantes, respetando el verde de marca. */
+:root{
+  --floating-glass-light:rgba(250,253,247,.76);
+  --floating-glass-edge:rgba(255,255,255,.92);
+  --floating-glass-shadow:0 18px 46px rgba(23,67,31,.16),0 4px 14px rgba(23,67,31,.07);
+  --calendar-zoom-ease:cubic-bezier(.22,.78,.22,1);
+}
+
+/* Calendar Zoom: continuidad de selección y reordenamiento entre meses. */
+.calendar-card{position:relative;isolation:isolate}
+.calendar-grid{position:relative;isolation:isolate}
+.calendar-cell{
+  position:relative;
+  transform-origin:center;
+  backface-visibility:hidden;
+  transition:
+    background .45s var(--calendar-zoom-ease),
+    color .38s ease,
+    box-shadow .45s var(--calendar-zoom-ease),
+    border-radius .45s var(--calendar-zoom-ease),
+    outline-color .35s ease;
+  will-change:transform;
+}
+.calendar-cell.selected{
+  z-index:2;
+  box-shadow:0 9px 22px rgba(35,139,36,.24),inset 0 1px rgba(255,255,255,.48);
+}
+.calendar-dots{transition:opacity .3s ease,transform .45s var(--calendar-zoom-ease)}
+.calendar-cell.selected .calendar-dots{transform:scale(1.04)}
+.day-heading,#dayItems{transform-origin:top center;will-change:transform,opacity}
+
+/* Floating Glass — barra inferior. */
+.bottom-nav{
+  isolation:isolate;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.88);
+  background:linear-gradient(145deg,rgba(255,255,255,.84),rgba(244,249,239,.72));
+  box-shadow:var(--floating-glass-shadow),inset 0 1px 0 var(--floating-glass-edge),inset 0 -1px 0 rgba(202,221,196,.42);
+  -webkit-backdrop-filter:blur(30px) saturate(155%);
+  backdrop-filter:blur(30px) saturate(155%);
+}
+.bottom-nav:before{
+  background:radial-gradient(ellipse at 25% 0%,rgba(255,255,255,.75),transparent 60%),linear-gradient(145deg,rgba(166,235,112,.78),rgba(94,196,65,.56) 58%,rgba(26,136,51,.38));
+  border:1px solid rgba(255,255,255,.88);
+  box-shadow:0 7px 19px rgba(48,153,42,.18),inset 0 1px 0 rgba(255,255,255,.92),inset 0 -1px 0 rgba(31,119,41,.12);
+  transition:transform .45s var(--calendar-zoom-ease),background .35s ease,box-shadow .35s ease;
+}
+.bottom-nav:after{background:linear-gradient(180deg,rgba(255,255,255,.76),rgba(255,255,255,0));transition:left .45s var(--calendar-zoom-ease),opacity .3s ease}
+.nav-item{position:relative;z-index:1;transition:color .3s ease,transform .4s var(--calendar-zoom-ease)}
+.nav-item:active{transform:scale(.95)}
+.nav-item.active{background:transparent;box-shadow:none;color:#236f32}
+.nav-item.active .nav-icon svg{transform:translateY(-1px) scale(1.07)}
+.nav-icon svg{transition:transform .45s var(--calendar-zoom-ease)}
+body.dark .bottom-nav{
+  background:linear-gradient(145deg,rgba(27,43,32,.82),rgba(15,30,21,.74));
+  border-color:rgba(220,246,214,.16);
+  box-shadow:0 18px 46px rgba(0,0,0,.36),inset 0 1px rgba(255,255,255,.13);
+}
+body.dark .bottom-nav:before{
+  background:radial-gradient(ellipse at 25% 0%,rgba(255,255,255,.23),transparent 60%),linear-gradient(145deg,rgba(135,208,78,.52),rgba(54,151,55,.42) 58%,rgba(12,99,43,.38));
+  border-color:rgba(227,255,219,.24);
+  box-shadow:0 7px 19px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.32);
+}
+body.dark .nav-item{color:#c5d6c5}
+body.dark .nav-item.active{color:#efffe8}
+
+/* Botón flotante de creación. */
+.floating-add{
+  position:fixed;
+  isolation:isolate;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.76);
+  background:radial-gradient(ellipse at 28% 8%,rgba(255,255,255,.52),transparent 55%),linear-gradient(145deg,rgba(167,239,64,.96),rgba(74,188,37,.94) 60%,rgba(28,139,45,.96));
+  color:#fff;
+  box-shadow:0 15px 32px rgba(36,143,37,.26),0 4px 10px rgba(24,89,29,.12),inset 0 1px 0 rgba(255,255,255,.78),inset 0 -1px 0 rgba(22,112,39,.22);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);
+  backdrop-filter:blur(18px) saturate(150%);
+  transition:transform .35s var(--calendar-zoom-ease),box-shadow .35s ease,filter .3s ease;
+}
+.floating-add:before{
+  content:"";position:absolute;inset:1px 1px auto;height:48%;border-radius:inherit;
+  background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,0));pointer-events:none;z-index:-1;
+}
+.floating-add:active{transform:scale(.93);box-shadow:0 7px 16px rgba(36,143,37,.2),inset 0 1px 3px rgba(18,94,30,.2)}
+body.dark .floating-add{border-color:rgba(222,255,214,.36);box-shadow:0 15px 32px rgba(0,0,0,.32),0 4px 12px rgba(37,145,40,.16),inset 0 1px rgba(255,255,255,.32)}
+
+/* Ventanas contextuales y panel de detalle. */
+#detailDialog,.entry-dialog{
+  color:var(--ink);
+  border:1px solid rgba(255,255,255,.82);
+  background:radial-gradient(ellipse at 18% 0%,rgba(255,255,255,.66),transparent 48%),linear-gradient(145deg,rgba(255,255,255,.88),rgba(242,249,237,.80));
+  box-shadow:0 28px 82px rgba(11,48,20,.25),0 7px 22px rgba(16,71,27,.10),inset 0 1px 0 rgba(255,255,255,.94),inset 0 -1px 0 rgba(206,225,200,.5);
+  -webkit-backdrop-filter:blur(34px) saturate(155%);
+  backdrop-filter:blur(34px) saturate(155%);
+}
+#detailDialog::backdrop,.entry-dialog::backdrop{
+  background:rgba(5,31,15,.36);
+  -webkit-backdrop-filter:blur(9px) saturate(112%);
+  backdrop-filter:blur(9px) saturate(112%);
+}
+#detailDialog .detail-actions{
+  padding:8px;border-radius:19px;border:1px solid rgba(255,255,255,.72);
+  background:rgba(232,242,226,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.75);
+}
+#detailDialog .close-button,.entry-dialog .close-button{
+  border:1px solid rgba(255,255,255,.82);background:rgba(255,255,255,.64);
+  box-shadow:0 4px 13px rgba(24,66,30,.08),inset 0 1px 0 rgba(255,255,255,.94);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+}
+#detailDialog .close-button:active,.entry-dialog .close-button:active{transform:scale(.92)}
+
+/* Acciones rápidas: cristal sutil, sin alterar sus colores funcionales. */
+.round-control,.pay-button,.icon-action,.add-button,.detail-actions button{
+  -webkit-backdrop-filter:blur(18px) saturate(138%);
+  backdrop-filter:blur(18px) saturate(138%);
+  transition:transform .3s var(--calendar-zoom-ease),box-shadow .3s ease,background .3s ease,border-color .3s ease;
+}
+.round-control{border:1px solid rgba(255,255,255,.82);background:rgba(255,255,255,.66);box-shadow:0 5px 15px rgba(27,75,34,.08),inset 0 1px rgba(255,255,255,.9)}
+.pay-button{box-shadow:0 4px 13px rgba(30,110,40,.09),inset 0 1px rgba(255,255,255,.95)}
+.icon-action{border-color:rgba(255,255,255,.82);background:rgba(255,255,255,.68);box-shadow:0 4px 12px rgba(28,67,33,.07),inset 0 1px rgba(255,255,255,.9)}
+.add-button{border:1px solid rgba(255,255,255,.58);box-shadow:0 7px 18px rgba(50,142,33,.16),inset 0 1px rgba(255,255,255,.72)}
+.round-control:active,.pay-button:active,.icon-action:active,.add-button:active,.detail-actions button:active{
+  transform:translateY(1px) scale(.96);box-shadow:inset 0 1px 4px rgba(26,86,35,.12),0 2px 7px rgba(30,95,37,.08);
+}
+#toast{
+  border:1px solid rgba(255,255,255,.78);background:rgba(250,255,247,.82);
+  box-shadow:0 12px 32px rgba(20,69,30,.16),inset 0 1px rgba(255,255,255,.9);
+  -webkit-backdrop-filter:blur(24px) saturate(150%);backdrop-filter:blur(24px) saturate(150%);
+}
+body.dark #detailDialog,body.dark .entry-dialog{
+  color:var(--ink);border-color:rgba(225,248,218,.18);
+  background:radial-gradient(ellipse at 18% 0%,rgba(255,255,255,.10),transparent 48%),linear-gradient(145deg,rgba(27,43,32,.94),rgba(15,30,21,.92));
+  box-shadow:0 30px 88px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,255,255,.13);
+}
+body.dark #detailDialog::backdrop,body.dark .entry-dialog::backdrop{background:rgba(0,0,0,.50)}
+body.dark #detailDialog .detail-actions{background:rgba(0,0,0,.16);border-color:rgba(235,255,230,.12)}
+body.dark #detailDialog .close-button,body.dark .entry-dialog .close-button{background:rgba(255,255,255,.08);border-color:rgba(232,255,226,.14);color:var(--ink)}
+body.dark .round-control,body.dark .icon-action{
+  background:rgba(255,255,255,.08);border-color:rgba(224,249,218,.15);color:var(--ink);
+  box-shadow:0 4px 13px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.1);
+}
+body.dark .pay-button{background:linear-gradient(135deg,rgba(61,136,62,.32),rgba(27,101,46,.27));border-color:rgba(176,239,159,.16);color:#d8f7ce}
+body.dark .pay-button.is-paid{background:rgba(39,142,69,.22);color:#c6f0bf}
+body.dark .icon-action.delete-action{background:rgba(150,48,48,.15);border-color:rgba(230,120,120,.18);color:#ffaaaa}
+body.dark #toast{background:rgba(25,43,31,.9);border-color:rgba(229,255,221,.16);color:var(--ink)}
+@media(prefers-reduced-motion:reduce){
+  .calendar-cell,.calendar-dots,.day-heading,#dayItems,.bottom-nav,.bottom-nav:before,.bottom-nav:after,
+  .nav-item,.nav-icon svg,.floating-add,.round-control,.pay-button,.icon-action,.add-button,#detailDialog,.entry-dialog{
+    transition:none!important;animation:none!important
+  }
+}
+
+/* Selected-date context remains within the existing monthly agenda. */
+.agenda-day.is-selected-date h4{color:var(--green)}
+.agenda-day.is-selected-date .movement-card{
+  border-color:rgba(72,158,57,.28);
+  box-shadow:0 7px 20px rgba(35,126,43,.10),inset 0 1px 0 rgba(255,255,255,.72);
+}
+body.dark .agenda-day.is-selected-date .movement-card{
+  border-color:rgba(133,211,111,.24);
+  box-shadow:0 7px 20px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.05);
+}
+
+
+/* CRONIFIN 2.7 — Glass Blur for modal surfaces and contextual panels.
+   Blur is confined to the backdrop; modal content remains crisp and fully legible. */
+.entry-dialog,
+#detailDialog,
+#confirmDialog{
+  isolation:isolate;
+  overscroll-behavior:contain;
+  opacity:1;
+  transform:translateY(0) scale(1);
+  transition:opacity 250ms cubic-bezier(.22,.78,.22,1),transform 250ms cubic-bezier(.22,.78,.22,1);
+}
+.entry-dialog::backdrop,
+#detailDialog::backdrop,
+#confirmDialog::backdrop{
+  background:rgba(7,31,15,.34);
+  opacity:1;
+  -webkit-backdrop-filter:blur(10px) saturate(112%);
+  backdrop-filter:blur(10px) saturate(112%);
+  transition:opacity 250ms ease,background-color 250ms ease,-webkit-backdrop-filter 250ms ease,backdrop-filter 250ms ease;
+}
+.entry-dialog.is-entering,
+#detailDialog.is-entering,
+#confirmDialog.is-entering,
+.entry-dialog.is-closing,
+#detailDialog.is-closing,
+#confirmDialog.is-closing{
+  opacity:0;
+  transform:translateY(9px) scale(.985);
+}
+.entry-dialog.is-entering::backdrop,
+#detailDialog.is-entering::backdrop,
+#confirmDialog.is-entering::backdrop,
+.entry-dialog.is-closing::backdrop,
+#detailDialog.is-closing::backdrop,
+#confirmDialog.is-closing::backdrop{
+  opacity:0;
+  background:rgba(7,31,15,0);
+  -webkit-backdrop-filter:blur(0) saturate(100%);
+  backdrop-filter:blur(0) saturate(100%);
+}
+.entry-dialog.is-closing,
+#detailDialog.is-closing,
+#confirmDialog.is-closing{pointer-events:none}
+
+#confirmDialog{
+  width:min(90vw,390px);
+  max-width:calc(100vw - 28px);
+  padding:0;
+  border:1px solid rgba(255,255,255,.84);
+  border-radius:28px;
+  color:var(--ink);
+  background:radial-gradient(ellipse at 18% 0%,rgba(255,255,255,.62),transparent 48%),linear-gradient(145deg,rgba(250,253,247,.96),rgba(239,248,234,.92));
+  box-shadow:0 28px 82px rgba(11,48,20,.26),0 7px 22px rgba(16,71,27,.10),inset 0 1px 0 rgba(255,255,255,.96);
+  -webkit-backdrop-filter:blur(24px) saturate(145%);
+  backdrop-filter:blur(24px) saturate(145%);
+}
+.confirm-dialog-inner{padding:25px 22px 20px;text-align:center}
+.confirm-mark{
+  width:42px;height:42px;margin:0 auto 12px;display:grid;place-items:center;border-radius:15px;
+  color:#287638;background:linear-gradient(145deg,rgba(178,237,137,.58),rgba(104,191,76,.22));
+  border:1px solid rgba(255,255,255,.78);box-shadow:0 5px 15px rgba(35,117,43,.10),inset 0 1px rgba(255,255,255,.9);
+  font-size:21px;font-weight:800;
+}
+#confirmTitle{font-size:20px;letter-spacing:-.45px;margin:0 0 8px;font-weight:780}
+#confirmMessage{font-size:13px;line-height:1.5;color:var(--muted);margin:0;overflow-wrap:anywhere}
+.confirm-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.confirm-actions button{
+  min-height:46px;border-radius:15px;padding:10px 13px;font:inherit;font-size:13px;font-weight:750;
+  transition:transform .22s ease,box-shadow .22s ease,background .22s ease,border-color .22s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.confirm-cancel{color:var(--ink);border:1px solid rgba(88,125,84,.18);background:rgba(255,255,255,.58);box-shadow:inset 0 1px rgba(255,255,255,.9)}
+.confirm-accept{color:#fff;border:1px solid rgba(255,255,255,.48);background:linear-gradient(145deg,#68c64b,#21883a);box-shadow:0 6px 16px rgba(37,128,48,.19),inset 0 1px rgba(255,255,255,.35)}
+.confirm-accept.is-danger{background:linear-gradient(145deg,#c56c5f,#a83c37);box-shadow:0 6px 16px rgba(145,52,44,.16),inset 0 1px rgba(255,255,255,.28)}
+.confirm-actions button:active{transform:scale(.97)}
+.confirm-actions button:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.confirm-actions button[hidden]{display:none}
+.confirm-actions:has(.confirm-cancel[hidden]){grid-template-columns:1fr}
+
+body.dark #confirmDialog{
+  border-color:rgba(225,248,218,.18);color:var(--ink);
+  background:radial-gradient(ellipse at 18% 0%,rgba(255,255,255,.10),transparent 48%),linear-gradient(145deg,rgba(27,43,32,.97),rgba(15,30,21,.96));
+  box-shadow:0 30px 88px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,255,255,.13);
+}
+body.dark #confirmDialog::backdrop{background:rgba(0,0,0,.48)}
+body.dark .confirm-mark{color:#d7f4c9;background:linear-gradient(145deg,rgba(135,208,78,.30),rgba(54,151,55,.20));border-color:rgba(227,255,219,.16)}
+body.dark #confirmMessage{color:#afbdaf}
+body.dark .confirm-cancel{color:var(--ink);background:rgba(255,255,255,.07);border-color:rgba(224,249,218,.14)}
+body.dark .confirm-accept{border-color:rgba(227,255,219,.18)}
+
+/* Fallback where neither prefixed nor standard backdrop-filter is available. */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .entry-dialog::backdrop,#detailDialog::backdrop,#confirmDialog::backdrop{background:rgba(7,31,15,.62)}
+  .entry-dialog,#detailDialog,#confirmDialog{background:rgba(248,252,245,.985)}
+  body.dark .entry-dialog,body.dark #detailDialog,body.dark #confirmDialog{background:rgba(20,32,24,.985)}
+}
+@media(prefers-reduced-motion:reduce){
+  .entry-dialog,#detailDialog,#confirmDialog,
+  .entry-dialog::backdrop,#detailDialog::backdrop,#confirmDialog::backdrop,
+  .confirm-actions button{transition:none!important}
+}
+
+
+/* CRONIFIN 2.8 — Event Expansion contextual day panel.
+   Uses the existing calendar entries and action handlers; no new page or data model. */
+.event-expansion-dialog{
+  width:min(94vw,520px);
+  max-width:calc(100vw - 20px);
+  max-height:min(82dvh,760px);
+  margin:auto;
+  padding:0;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.88);
+  border-radius:30px;
+  color:var(--ink);
+  background:linear-gradient(145deg,rgba(251,254,247,.96),rgba(239,248,234,.92));
+  box-shadow:0 30px 90px rgba(7,47,19,.30),0 8px 25px rgba(29,91,39,.12),inset 0 1px 0 rgba(255,255,255,.96);
+  -webkit-backdrop-filter:blur(28px) saturate(148%);
+  backdrop-filter:blur(28px) saturate(148%);
+  opacity:0;
+  transform:translateY(22px) scale(.965);
+  transition:opacity 350ms cubic-bezier(.22,.78,.22,1),transform 350ms cubic-bezier(.22,.78,.22,1);
+}
+.event-expansion-dialog[open]{opacity:1;transform:translateY(0) scale(1)}
+.event-expansion-dialog.is-entering,.event-expansion-dialog.is-closing{opacity:0;transform:translateY(22px) scale(.965)}
+.event-expansion-dialog::backdrop{
+  background:rgba(6,31,14,.30);
+  -webkit-backdrop-filter:blur(9px) saturate(112%);
+  backdrop-filter:blur(9px) saturate(112%);
+  transition:background 350ms ease,opacity 350ms ease,-webkit-backdrop-filter 350ms ease,backdrop-filter 350ms ease;
+}
+.event-expansion-dialog.is-entering::backdrop,.event-expansion-dialog.is-closing::backdrop{background:rgba(6,31,14,0);opacity:0;-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}
+.event-expansion-dialog.is-closing{pointer-events:none}
+.event-expansion-shell{display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-height:min(82dvh,760px);min-height:160px;overflow:hidden}
+.event-expansion-header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:22px 22px 15px;border-bottom:1px solid rgba(95,139,83,.12);background:linear-gradient(180deg,rgba(255,255,255,.50),rgba(255,255,255,0))}
+.event-expansion-heading{min-width:0;display:grid;gap:5px}
+.event-expansion-heading .section-kicker{margin:0}
+.event-expansion-heading h2{margin:0;font-size:clamp(19px,4.7vw,24px);line-height:1.2;letter-spacing:-.55px;overflow-wrap:anywhere}
+.event-expansion-count{font-size:12px;color:var(--muted);font-weight:650}
+.event-expansion-header .close-button{flex:0 0 38px;width:38px;height:38px;border-radius:14px}
+.event-expansion-list{display:grid;align-content:start;gap:10px;padding:15px 18px 18px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;min-height:0}
+.event-expansion-list .movement-card{animation:eventExpansionRowIn 300ms both;animation-timing-function:cubic-bezier(.22,.78,.22,1)}
+.event-expansion-list .movement-card:nth-child(1){animation-delay:25ms}
+.event-expansion-list .movement-card:nth-child(2){animation-delay:65ms}
+.event-expansion-list .movement-card:nth-child(3){animation-delay:105ms}
+.event-expansion-list .movement-card:nth-child(4){animation-delay:145ms}
+.event-expansion-list .movement-card:nth-child(n+5){animation-delay:175ms}
+.event-expansion-list .movement-card.is-expanded-source{border-color:rgba(56,147,52,.42);box-shadow:0 8px 24px rgba(38,125,46,.13),inset 0 1px rgba(255,255,255,.9)}
+@keyframes eventExpansionRowIn{from{opacity:0;transform:translate3d(0,10px,0) scale(.985)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+.event-expansion-detail{margin:0 18px 18px;padding:0 15px 16px;border:1px solid rgba(70,144,61,.18);border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(239,248,234,.70));box-shadow:0 9px 24px rgba(28,91,36,.09),inset 0 1px rgba(255,255,255,.96);overflow:hidden;transform-origin:top center}
+.event-expansion-detail[hidden]{display:none}
+.event-expansion-detail-inner{display:grid;gap:14px;padding-top:13px}
+.event-expansion-back{justify-self:start;border:0;background:transparent;color:var(--green);font:700 12px inherit;padding:2px 0;display:flex;align-items:center;gap:5px}
+.event-expansion-back span{font-size:21px;line-height:12px}
+.event-expansion-item-heading{display:flex;align-items:center;gap:12px;min-width:0}
+.event-expansion-item-icon{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:16px;background:rgba(135,207,104,.16);border:1px solid rgba(85,163,69,.13);font-size:22px}
+.event-expansion-item-type{margin:0 0 3px;color:var(--muted);font-size:10px;font-weight:750;letter-spacing:.025em}
+.event-expansion-item-heading h3{margin:0;font-size:17px;line-height:1.2;overflow-wrap:anywhere}
+.event-expansion-info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.event-expansion-info{display:grid;gap:4px;min-width:0;padding:10px 11px;border:1px solid rgba(106,150,94,.12);border-radius:14px;background:rgba(255,255,255,.48)}
+.event-expansion-info small{font-size:10px;color:var(--muted);font-weight:650}
+.event-expansion-info b{font-size:12px;line-height:1.25;overflow-wrap:anywhere}
+.event-expansion-recurring-note{margin:0;color:var(--muted);font-size:11px;line-height:1.45}
+.event-expansion-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.event-expansion-actions button{min-height:38px}
+.event-expansion-edit,.event-expansion-delete{padding:8px 14px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.70);color:var(--green);font-size:12px;font-weight:750;box-shadow:0 4px 12px rgba(28,73,34,.06),inset 0 1px rgba(255,255,255,.85);transition:transform .25s var(--ease-premium),box-shadow .25s ease,background .25s ease}
+.event-expansion-delete{color:#bd4545;background:rgba(255,245,245,.82);border-color:rgba(196,71,71,.16)}
+.event-expansion-edit:active,.event-expansion-delete:active{transform:scale(.96)}
+.event-expansion-dialog .empty-state{padding:22px 12px}
+body.dark .event-expansion-dialog{color:var(--ink);border-color:rgba(225,248,218,.18);background:linear-gradient(145deg,rgba(27,43,32,.97),rgba(15,30,21,.96));box-shadow:0 30px 88px rgba(0,0,0,.54),inset 0 1px rgba(255,255,255,.13)}
+body.dark .event-expansion-dialog::backdrop{background:rgba(0,0,0,.48)}
+body.dark .event-expansion-header{border-color:rgba(235,255,230,.10);background:linear-gradient(180deg,rgba(255,255,255,.05),transparent)}
+body.dark .event-expansion-detail{background:linear-gradient(145deg,rgba(49,70,53,.78),rgba(25,44,31,.76));border-color:rgba(150,218,129,.18);box-shadow:0 9px 24px rgba(0,0,0,.20),inset 0 1px rgba(255,255,255,.08)}
+body.dark .event-expansion-info{background:rgba(255,255,255,.045);border-color:rgba(225,248,218,.10)}
+body.dark .event-expansion-edit{color:#d6f4c9;background:rgba(255,255,255,.08);border-color:rgba(225,248,218,.14);box-shadow:inset 0 1px rgba(255,255,255,.08)}
+body.dark .event-expansion-delete{color:#ffaaaa;background:rgba(150,48,48,.14);border-color:rgba(230,120,120,.18)}
+@media(max-width:480px){
+  .event-expansion-dialog{width:100vw;max-width:100vw;max-height:min(86dvh,780px);margin:auto 0 0;border-radius:28px 28px 0 0;border-bottom:0}
+  .event-expansion-shell{max-height:min(86dvh,780px)}
+  .event-expansion-header{padding:20px 18px 13px}
+  .event-expansion-list{padding:13px 13px 15px;gap:9px}
+  .event-expansion-detail{margin:0 13px 13px;padding:0 12px 13px}
+  .event-expansion-info-grid{gap:7px}
+  .event-expansion-info{padding:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  .event-expansion-dialog,.event-expansion-dialog::backdrop,.event-expansion-list .movement-card,.event-expansion-detail,.event-expansion-edit,.event-expansion-delete{animation:none!important;transition:none!important}
+}
+
+
+/* CRONIFIN 2.9 — Shared Element Transition (450 ms).
+   The temporary non-modal dialog is promoted to the top layer so the moving
+   snapshot remains above native modal dialogs and their backdrops. */
+dialog.shared-transition-overlay[open]{
+  display:block;
+  position:fixed;
+  inset:0;
+  width:100vw;
+  height:100dvh;
+  max-width:none;
+  max-height:none;
+  margin:0;
+  padding:0;
+  overflow:visible;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  pointer-events:none;
+  color:inherit;
+  z-index:auto;
+}
+dialog.shared-transition-overlay::backdrop{background:transparent}
+.shared-transition-clone{
+  position:absolute!important;
+  display:block!important;
+  box-sizing:border-box!important;
+  max-width:none!important;
+  max-height:none!important;
+  min-width:0!important;
+  min-height:0!important;
+  margin:0!important;
+  overflow:hidden!important;
+  transform-origin:center!important;
+  pointer-events:none!important;
+  visibility:visible!important;
+  opacity:1!important;
+  z-index:2147483000!important;
+  will-change:transform,border-radius,filter;
+  contain:layout paint;
+}
+.shared-transition-clone .movement-controls,
+.shared-transition-clone .movement-actions{pointer-events:none}
+.shared-transition-hidden{visibility:hidden!important}
+@media(prefers-reduced-motion:reduce){
+  .shared-transition-clone{display:none!important}
+}
+
+/* Avoid the modal's own entrance transform competing with the shared morph. */
+.detail-dialog.shared-transition-active,
+.event-expansion-dialog.shared-transition-active{
+  opacity:1!important;
+  transform:none!important;
+  transition:none!important;
+}
+
+.shared-transition-clone-content{
+  position:relative;
+  display:flex;
+  align-items:center;
+  box-sizing:border-box;
+  width:100%;
+  height:100%;
+  min-width:0;
+  min-height:0;
+  overflow:hidden;
+}
+.shared-transition-clone-content.calendar-cell{display:grid;place-items:center}
+
+
+/* CRONIFIN 2.10 — Calendar Zoom Transition: selección contextual y FLIP mensual.
+   No añade escalas de calendario ni modifica la fuente de fechas/movimientos. */
+.calendar-grid{position:relative;transform-origin:center;will-change:transform,opacity}
+.calendar-cell.calendar-selection-underlay{
+  z-index:3;
+  color:#fff!important;
+  background:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  transition:none!important;
+}
+.calendar-selection-morph{
+  position:absolute;
+  z-index:2;
+  display:block;
+  pointer-events:none;
+  box-sizing:border-box;
+  transform-origin:center;
+  will-change:left,top,width,height,border-radius,transform,filter,opacity;
+}
+.calendar-cell.selected{position:relative;z-index:3}
+.agenda-day.is-selected-date{transform-origin:top center;will-change:transform,opacity}
+@media(prefers-reduced-motion:reduce){
+  .calendar-grid,.calendar-cell,.calendar-dots,.day-heading,#dayItems,.agenda-day,.calendar-selection-morph{animation:none!important;transition:none!important}
+}
+
+
+/* CRONIFIN 2.11 — coordinated Smooth Collapsing Header.
+   One JS progress value drives geometry and every visual layer to avoid ghosting. */
+.hero:not(.hero-page-hidden) {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  overflow: hidden;
+  max-height: none;
+  transform: translate3d(0,0,0);
+  opacity: 1;
+  border-radius: 0 0 var(--header-corner-radius,42px) var(--header-corner-radius,42px);
+  transition: none !important;
+  will-change: height;
+  overflow-anchor: none;
+}
+.hero:not(.hero-page-hidden) .hero-inner {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  transform: translate3d(0,0,0);
+}
+.hero:not(.hero-page-hidden) .hero-copy,
+.hero:not(.hero-page-hidden) .balance-card {
+  transition: none !important;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+.hero:not(.hero-page-hidden) .hero-copy {
+  opacity: var(--header-copy-opacity,1);
+  transform: translate3d(0,var(--header-copy-shift,0px),0);
+}
+.hero:not(.hero-page-hidden) .balance-card {
+  opacity: var(--header-balance-opacity,1);
+  transform: translate3d(0,var(--header-balance-shift,0px),0);
+}
+.hero:not(.hero-page-hidden)::before,
+.hero:not(.hero-page-hidden)::after {
+  opacity: var(--header-glow-opacity,1);
+  transform: translate3d(0,var(--header-glow-shift,0px),0);
+  transition: none !important;
+  will-change: opacity, transform;
+}
+.hero.hero-page-hidden {
+  height: 0 !important;
+  max-height: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  overflow: hidden;
+  opacity: 0;
+  transform: translate3d(0,-12px,0);
+  pointer-events: none;
+  box-shadow: none;
+  transition: height .36s cubic-bezier(.22,1,.36,1), max-height .36s cubic-bezier(.22,1,.36,1), opacity .28s ease, transform .36s cubic-bezier(.22,1,.36,1), padding .36s cubic-bezier(.22,1,.36,1) !important;
+}
+.hero.hero-page-hidden .hero-copy,
+.hero.hero-page-hidden .balance-card {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero:not(.hero-page-hidden),
+  .hero:not(.hero-page-hidden) .hero-copy,
+  .hero:not(.hero-page-hidden) .balance-card,
+  .hero:not(.hero-page-hidden)::before,
+  .hero:not(.hero-page-hidden)::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Keep the content scroll position stable while the sticky header changes its flow height. */
+main { overflow-anchor: none; }
